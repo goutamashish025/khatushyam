@@ -1,127 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Jaipur Train Trip Countdown</title>
+<title>Jaipur / Khatushyam Trip</title>
 
-  <style>
+<style>
 
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:Arial, sans-serif;
-    }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+  scroll-behavior:smooth;
+}
 
-    body{
-      height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      color:white;
-      overflow:hidden;
-      position:relative;
-    }
+body{
+  background:#111;
+  color:white;
+}
 
-    /* Background */
-    body::before{
-      content:'';
-      position:absolute;
-      inset:0;
+/* NAVBAR */
 
-      background:
-      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
-      url('https://www.cdn.travejar.com/storage/india_attraction_tour/1680068430.webp');
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:18px;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  z-index:1000;
 
-      background-size:cover;
-      background-position:center;
-      background-repeat:no-repeat;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(8px);
+}
 
-      z-index:-1;
-      transform:scale(1.05);
-    }
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
 
-    .container{
-      width:90%;
-      max-width:800px;
+nav a:hover{
+  color:#ffd369;
+}
 
-      padding:40px;
-      border-radius:25px;
+/* HERO */
 
-    }
+.hero{
+  height:140vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
 
-    h1{
-      font-size:3rem;
-      margin-bottom:15px;
-    }
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
 
-    .trip-text{
-      font-size:1.2rem;
-      margin-bottom:40px;
-    }
+  background:
+  linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+  url('https://www.cdn.travejar.com/storage/india_attraction_tour/1680068430.webp');
 
-    .countdown{
-      display:flex;
-      justify-content:center;
-      gap:20px;
-      flex-wrap:wrap;
-    }
+  background-size:cover;
+  background-position:center;
 
-    .box{
-      width:130px;
-      padding:20px;
+  z-index:-1;
+}
 
-      border-radius:18px;
+.container{
+  width:90%;
+  max-width:900px;
+}
 
-    }
+h1{
+  font-size:4rem;
+  margin-bottom:20px;
+}
 
-    .box h2{
-      font-size:3rem;
-      margin-bottom:10px;
-    }
+.trip-text{
+  font-size:1.3rem;
+  margin-bottom:40px;
+}
 
-    .box p{
-      letter-spacing:1px;
-      font-size:1rem;
-    }
+/* COUNTDOWN */
 
-    .footer{
-      margin-top:35px;
-      font-size:1rem;
-      opacity:0.9;
-    }
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
 
-    @media(max-width:600px){
+.box{
+  width:130px;
+  padding:20px;
+  border-radius:20px;
+}
 
-      h1{
-        font-size:2rem;
-      }
+.box h2{
+  font-size:3rem;
+  margin-bottom:10px;
+}
 
-      .box{
-        width:100px;
-        padding:15px;
-      }
+.footer{
+  margin-top:35px;
+}
 
-      .box h2{
-        font-size:2rem;
-      }
+/* SECTION */
 
-    }
+section{
+  padding:90px 10%;
+}
 
-  </style>
+section h2{
+  text-align:center;
+  font-size:3rem;
+  margin-bottom:50px;
+  color:#ffd369;
+}
+
+/* JOURNEY */
+
+.journey-card{
+  background:#1c1c1c;
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  line-height:2;
+  font-size:1.1rem;
+}
+
+/* ITINERARY */
+
+.timeline{
+  display:grid;
+  gap:25px;
+}
+
+.timeline-item{
+  background:#1c1c1c;
+  padding:25px;
+  border-radius:20px;
+}
+
+.timeline-item h3{
+  color:#ffd369;
+  margin-bottom:10px;
+}
+
+/* PLACES */
+
+.places{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.place-card{
+  background:#1c1c1c;
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.place-card:hover{
+  transform:translateY(-10px);
+}
+
+.place-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.place-card h3{
+  padding:15px;
+  text-align:center;
+}
+
+/* FOOD */
+
+.food-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.food-item{
+  background:#1c1c1c;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  font-size:1.1rem;
+}
+
+/* GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+  nav{
+    gap:15px;
+    font-size:14px;
+    padding:15px;
+    flex-wrap:wrap;
+  }
+
+  h1{
+    font-size:2.3rem;
+  }
+
+  .trip-text{
+    font-size:1rem;
+  }
+
+  .box{
+    width:100px;
+    padding:15px;
+  }
+
+  .box h2{
+    font-size:2rem;
+  }
+
+  section h2{
+    font-size:2rem;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
+<!-- NAVBAR -->
+
+<nav>
+  <a href="#countdown">Countdown</a>
+  <a href="#journey">Journey</a>
+  <a href="#itinerary">Itinerary</a>
+  <a href="#places">Places</a>
+  <a href="#food">Food</a>
+  <a href="#gallery">Gallery</a>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="countdown">
+
   <div class="container">
 
-    <h1>🚆Khatushyam /Jaipur Trip Countdown</h1>
+    <h1>🚆 Khatushyam / Jaipur Trip</h1>
 
     <p class="trip-text">
-      Counting down to Khatushyam 🌄
+      Counting down to forts, temples & train memories 🌄
     </p>
 
     <div class="countdown">
@@ -154,60 +309,185 @@
 
   </div>
 
-  <script>
+</div>
 
-    const targetDate =
-      new Date("June 19, 2026 06:00:00").getTime();
+<!-- JOURNEY -->
 
-    function updateCountdown(){
+<section id="journey">
 
-      const now = new Date().getTime();
+  <h2>🚆 Our Journey</h2>
 
-      const distance = targetDate - now;
+  <div class="journey-card">
+    <p>Starting From: Indore Junction</p>
+    <p>Destination: Jaipur & Khatushyam</p>
+    <p>Date: 19 June 2026</p>
+    <p>Travel Mode: Train 🚂</p>
+  </div>
 
-      if(distance < 0){
+</section>
 
-        document.querySelector(".container").innerHTML = `
-          <h1>🎉 Time To Travel!</h1>
-          <p class="trip-text">
-            Jaipur awaits ❤️
-          </p>
-        `;
+<!-- ITINERARY -->
 
-        return;
-      }
+<section id="itinerary">
 
-      const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-      );
+  <h2>📅 Itinerary</h2>
 
-      const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24))
-        / (1000 * 60 * 60)
-      );
+  <div class="timeline">
 
-      const minutes = Math.floor(
-        (distance % (1000 * 60 * 60))
-        / (1000 * 60)
-      );
+    <div class="timeline-item">
+      <h3>19 June Evening</h3>
+      <p>
+        Reach Jaipur • Nahargarh Fort • Night streets • Food exploring
+      </p>
+    </div>
 
-      const seconds = Math.floor(
-        (distance % (1000 * 60))
-        / 1000
-      );
+    <div class="timeline-item">
+      <h3>20 June Full Day</h3>
+      <p>
+        Khatushyam Mandir • Amber Fort • Hawa Mahal • Jal Mahal
+      </p>
+    </div>
 
-      document.getElementById("days").innerHTML = days;
-      document.getElementById("hours").innerHTML = hours;
-      document.getElementById("minutes").innerHTML = minutes;
-      document.getElementById("seconds").innerHTML = seconds;
+    <div class="timeline-item">
+      <h3>21 June Morning</h3>
+      <p>
+        Return journey with memories ❤️
+      </p>
+    </div>
 
-    }
+  </div>
 
-    updateCountdown();
+</section>
 
-    setInterval(updateCountdown, 1000);
+<!-- PLACES -->
 
-  </script>
+<section id="places">
+
+  <h2>📍 Places We'll Visit</h2>
+
+  <div class="places">
+
+    <div class="place-card">
+      <img src="https://images.pexels.com/photos/13612812/pexels-photo-13612812.jpeg">
+      <h3>Nahargarh Fort 🌄</h3>
+    </div>
+
+    <div class="place-card">
+      <img src="https://images.pexels.com/photos/11750442/pexels-photo-11750442.jpeg">
+      <h3>Amber Fort 🏰</h3>
+    </div>
+
+    <div class="place-card">
+      <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80">
+      <h3>Hawa Mahal 🌸</h3>
+    </div>
+
+    <div class="place-card">
+      <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1200&q=80">
+      <h3>Jal Mahal 🌊</h3>
+    </div>
+
+    <div class="place-card">
+      <img src="https://cdn.shopify.com/s/files/1/0853/7659/8303/files/Khatu-Shyamji-Temple-Pic.webp?v=1753615956">
+      <h3>Khatushyam Mandir 🙏</h3>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOD -->
+
+<section id="food">
+
+  <h2>🍴 Food Wishlist</h2>
+
+  <div class="food-list">
+
+    <div class="food-item">
+      Pyaz Kachori
+    </div>
+
+    <div class="food-item">
+      Dal Baati
+    </div>
+
+    <div class="food-item">
+      Lassiwala
+    </div>
+
+    <div class="food-item">
+      Ghewar
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+  <h2>📸 Travel Gallery</h2>
+
+  <div class="gallery">
+
+    <img src="https://images.pexels.com/photos/13612812/pexels-photo-13612812.jpeg">
+
+    <img src="https://images.pexels.com/photos/11750442/pexels-photo-11750442.jpeg">
+
+    <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80">
+
+    <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1200&q=80">
+
+    <img src="https://cdn.shopify.com/s/files/1/0853/7659/8303/files/Khatu-Shyamji-Temple-Pic.webp?v=1753615956">
+
+  </div>
+
+</section>
+
+<script>
+
+const targetDate =
+new Date("June 19, 2026 06:00:00").getTime();
+
+function updateCountdown(){
+
+  const now = new Date().getTime();
+
+  const distance = targetDate - now;
+
+  const days = Math.floor(
+    distance / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (distance % (1000 * 60 * 60 * 24))
+    / (1000 * 60 * 60)
+  );
+
+  const minutes = Math.floor(
+    (distance % (1000 * 60 * 60))
+    / (1000 * 60)
+  );
+
+  const seconds = Math.floor(
+    (distance % (1000 * 60))
+    / 1000
+  );
+
+  document.getElementById("days").innerHTML = days;
+  document.getElementById("hours").innerHTML = hours;
+  document.getElementById("minutes").innerHTML = minutes;
+  document.getElementById("seconds").innerHTML = seconds;
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
 
 </body>
 </html>
