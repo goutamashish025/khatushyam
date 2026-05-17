@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Jaipur Train Trip Countdown</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Background */
+    body::before{
+      content:'';
+      position:absolute;
+      inset:0;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url('https://www.cdn.travejar.com/storage/india_attraction_tour/1680068430.webp');
+
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+
+      z-index:-1;
+      transform:scale(1.05);
+    }
+
+    .container{
+      width:90%;
+      max-width:800px;
+
+      padding:40px;
+      border-radius:25px;
+
+    }
+
+    h1{
+      font-size:3rem;
+      margin-bottom:15px;
+    }
+
+    .trip-text{
+      font-size:1.2rem;
+      margin-bottom:40px;
+    }
+
+    .countdown{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .box{
+      width:130px;
+      padding:20px;
+
+      border-radius:18px;
+
+    }
+
+    .box h2{
+      font-size:3rem;
+      margin-bottom:10px;
+    }
+
+    .box p{
+      letter-spacing:1px;
+      font-size:1rem;
+    }
+
+    .footer{
+      margin-top:35px;
+      font-size:1rem;
+      opacity:0.9;
+    }
+
+    @media(max-width:600px){
+
+      h1{
+        font-size:2rem;
+      }
+
+      .box{
+        width:100px;
+        padding:15px;
+      }
+
+      .box h2{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🚆Khatushyam /Jaipur Trip Countdown</h1>
+
+    <p class="trip-text">
+      Counting down to Khatushyam 🌄
+    </p>
+
+    <div class="countdown">
+
+      <div class="box">
+        <h2 id="days">0</h2>
+        <p>DAYS</p>
+      </div>
+
+      <div class="box">
+        <h2 id="hours">0</h2>
+        <p>HOURS</p>
+      </div>
+
+      <div class="box">
+        <h2 id="minutes">0</h2>
+        <p>MINUTES</p>
+      </div>
+
+      <div class="box">
+        <h2 id="seconds">0</h2>
+        <p>SECONDS</p>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      19 June 2026 • 6:00 AM • Indore Junction 🚂
+    </div>
+
+  </div>
+
+  <script>
+
+    const targetDate =
+      new Date("June 19, 2026 06:00:00").getTime();
+
+    function updateCountdown(){
+
+      const now = new Date().getTime();
+
+      const distance = targetDate - now;
+
+      if(distance < 0){
+
+        document.querySelector(".container").innerHTML = `
+          <h1>🎉 Time To Travel!</h1>
+          <p class="trip-text">
+            Jaipur awaits ❤️
+          </p>
+        `;
+
+        return;
+      }
+
+      const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+      );
+
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+      );
+
+      const minutes = Math.floor(
+        (distance % (1000 * 60 * 60))
+        / (1000 * 60)
+      );
+
+      const seconds = Math.floor(
+        (distance % (1000 * 60))
+        / 1000
+      );
+
+      document.getElementById("days").innerHTML = days;
+      document.getElementById("hours").innerHTML = hours;
+      document.getElementById("minutes").innerHTML = minutes;
+      document.getElementById("seconds").innerHTML = seconds;
+
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+  </script>
+
+</body>
+</html>
