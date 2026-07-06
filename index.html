@@ -2,492 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Jaipur / Khatushyam Trip</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>New Year 2027 Countdown</title>
 <style>
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial, sans-serif;
-  scroll-behavior:smooth;
-}
-
-body{
-  background:#111;
-  color:white;
-}
-
-/* NAVBAR */
-
-nav{
-  position:fixed;
-  top:0;
-  width:100%;
-  padding:18px;
-  display:flex;
-  justify-content:center;
-  gap:30px;
-  z-index:1000;
-
-  background:rgba(0,0,0,0.45);
-  backdrop-filter:blur(8px);
-}
-
-nav a{
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-  transition:0.3s;
-}
-
-nav a:hover{
-  color:#ffd369;
-}
-
-/* HERO */
-
-.hero{
-  height:120vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-}
-
-.hero::before{
-  content:'';
-  position:absolute;
-  inset:0;
-
-  background:
-  linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-  url('https://www.cdn.travejar.com/storage/india_attraction_tour/1680068430.webp');
-
-  background-size:cover;
-  background-position:center;
-
-  z-index:-1;
-}
-
-.container{
-  width:90%;
-  max-width:900px;
-}
-
-h1{
-  font-size:4rem;
-  margin-bottom:20px;
-}
-
-.trip-text{
-  font-size:1.3rem;
-  margin-bottom:40px;
-}
-
-/* COUNTDOWN */
-
-.countdown{
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+body{background:#05070d;color:#fff;overflow-x:hidden}
+body:before{
+content:"";position:fixed;inset:0;
+background:
+linear-gradient(rgba(3,6,20,.75),rgba(3,6,20,.9)),
+url("https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1800&q=80")
+center/cover no-repeat;
+z-index:-2}
+.stars,.stars:after{
+content:"";position:fixed;inset:0;
+background-image:
+radial-gradient(#fff 1px,transparent 1px),
+radial-gradient(#fff 1px,transparent 1px);
+background-size:120px 120px,180px 180px;
+background-position:0 0,60px 90px;
+opacity:.35;animation:move 80s linear infinite;
+z-index:-1}
+@keyframes move{from{transform:translateY(0)}to{transform:translateY(400px)}}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+.container{max-width:1100px;width:100%}
+h1{font-size:4rem;text-shadow:0 0 15px #ffd54f,0 0 40px #ff9800;margin-bottom:20px}
+.subtitle{font-size:1.25rem;color:#ddd;margin-bottom:50px}
+.countdown{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
 .box{
-  width:130px;
-  padding:20px;
-  border-radius:20px;
-}
-
-.box h2{
-  font-size:3rem;
-  margin-bottom:10px;
-}
-
-.footer{
-  margin-top:35px;
-}
-
-/* SECTION */
-
-section{
-  padding:90px 10%;
-}
-
-section h2{
-  text-align:center;
-  font-size:3rem;
-  margin-bottom:50px;
-  color:#ffd369;
-}
-
-/* JOURNEY */
-
-.journey-card{
-  background:#1c1c1c;
-  padding:35px;
-  border-radius:20px;
-  text-align:center;
-  line-height:2;
-  font-size:1.1rem;
-}
-
-/* ITINERARY */
-
-.timeline{
-  display:grid;
-  gap:25px;
-}
-
-.timeline-item{
-  background:#1c1c1c;
-  padding:25px;
-  border-radius:20px;
-}
-
-.timeline-item h3{
-  color:#ffd369;
-  margin-bottom:10px;
-}
-
-/* PLACES */
-
-.places{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:25px;
-}
-
-.place-card{
-  background:#1c1c1c;
-  border-radius:20px;
-  overflow:hidden;
-  transition:0.3s;
-}
-
-.place-card:hover{
-  transform:translateY(-10px);
-}
-
-.place-card img{
-  width:100%;
-  height:220px;
-  object-fit:cover;
-}
-
-.place-card h3{
-  padding:15px;
-  text-align:center;
-}
-
-/* FOOD */
-
-.food-list{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:20px;
-}
-
-.food-item{
-  background:#1c1c1c;
-  padding:25px;
-  border-radius:15px;
-  text-align:center;
-  font-size:1.1rem;
-}
-
-/* GALLERY */
-
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:20px;
-}
-
-.gallery img{
-  width:100%;
-  height:250px;
-  object-fit:cover;
-  border-radius:20px;
-}
-
-/* MOBILE */
-
+width:170px;padding:28px;border-radius:24px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.15);
+box-shadow:0 0 25px rgba(0,0,0,.35);
+transition:.3s}
+.box:hover{transform:translateY(-8px) scale(1.04);box-shadow:0 0 30px rgba(255,215,0,.4)}
+.box h2{font-size:3.5rem;color:#ffd54f}
+.box p{margin-top:8px;letter-spacing:2px;color:#ccc}
+#quote{margin-top:45px;font-size:1.4rem;font-style:italic;min-height:60px}
+.progress{margin:40px auto 0;width:min(700px,90%);height:12px;background:#222;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff9800,#ffd54f)}
+footer{padding:20px;text-align:center;color:#aaa}
 @media(max-width:700px){
-
-  nav{
-    gap:15px;
-    font-size:14px;
-    padding:15px;
-    flex-wrap:wrap;
-  }
-
-  h1{
-    font-size:2.3rem;
-  }
-
-  .trip-text{
-    font-size:1rem;
-  }
-
-  .box{
-    width:100px;
-    padding:15px;
-  }
-
-  .box h2{
-    font-size:2rem;
-  }
-
-  section h2{
-    font-size:2rem;
-  }
-
+h1{font-size:2.4rem}
+.box{width:140px}
+.box h2{font-size:2.7rem}
+.subtitle{font-size:1rem}
+#quote{font-size:1.1rem}
 }
-
 </style>
 </head>
-
 <body>
+<div class="stars"></div>
+<section class="hero">
+<div class="container">
+<h1>🎆 Welcome 2027</h1>
+<p class="subtitle">Every second is another chance to build the life you've imagined.</p>
 
-<!-- NAVBAR -->
-
-<nav>
-  <a href="#countdown">Countdown</a>
-  <a href="#journey">Journey</a>
-  <a href="#itinerary">Itinerary</a>
-  <a href="#places">Places</a>
-  <a href="#food">Food</a>
-  <a href="#gallery">Gallery</a>
-</nav>
-
-<!-- HERO -->
-
-<div class="hero" id="countdown">
-
-  <div class="container">
-
-    <h1>🚆 Khatushyam / Jaipur Trip</h1>
-
-    <p class="trip-text">
-      Counting down to forts, temples & train memories 🌄
-    </p>
-
-    <div class="countdown">
-
-      <div class="box">
-        <h2 id="days">0</h2>
-        <p>DAYS</p>
-      </div>
-
-      <div class="box">
-        <h2 id="hours">0</h2>
-        <p>HOURS</p>
-      </div>
-
-      <div class="box">
-        <h2 id="minutes">0</h2>
-        <p>MINUTES</p>
-      </div>
-
-      <div class="box">
-        <h2 id="seconds">0</h2>
-        <p>SECONDS</p>
-      </div>
-
-    </div>
-
-    <div class="footer">
-      19 June 2026 • 6:00 AM • Indore Junction 🚂
-    </div>
-
-  </div>
-
+<div class="countdown" id="countdown">
+<div class="box"><h2 id="days">0</h2><p>DAYS</p></div>
+<div class="box"><h2 id="hours">0</h2><p>HOURS</p></div>
+<div class="box"><h2 id="minutes">0</h2><p>MINUTES</p></div>
+<div class="box"><h2 id="seconds">0</h2><p>SECONDS</p></div>
 </div>
 
-<!-- JOURNEY -->
+<div class="progress"><div class="bar" id="bar"></div></div>
 
-<section id="journey">
-
-  <h2>🚆 Our Journey</h2>
-
-  <div class="journey-card">
-    <p>Starting From: Indore Junction</p>
-    <p>Destination: Jaipur & Khatushyam</p>
-    <p>Date: 19 June 2026</p>
-    <p>Travel Mode: Train 🚂</p>
-  </div>
-
+<h3 id="quote"></h3>
+</div>
 </section>
 
-<!-- ITINERARY -->
-
-<section id="itinerary">
-
-  <h2>📅 Itinerary</h2>
-
-  <div class="timeline">
-
-    <div class="timeline-item">
-      <h3>19 June Evening</h3>
-      <p>
-        Reach Jaipur • Nahargarh Fort • Night streets • Food exploring
-      </p>
-    </div>
-
-    <div class="timeline-item">
-      <h3>20 June Full Day</h3>
-      <p>
-        Khatushyam Mandir • Amber Fort • Hawa Mahal • Jal Mahal
-      </p>
-    </div>
-
-    <div class="timeline-item">
-      <h3>21 June Morning</h3>
-      <p>
-        Return journey with memories ❤️
-      </p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- PLACES -->
-
-<section id="places">
-
-  <h2>📍 Places We'll Visit</h2>
-
-  <div class="places">
-
-    <div class="place-card">
-      <img src="https://images.pexels.com/photos/13612812/pexels-photo-13612812.jpeg">
-      <h3>Nahargarh Fort 🌄</h3>
-    </div>
-
-    <div class="place-card">
-      <img src="https://images.pexels.com/photos/11750442/pexels-photo-11750442.jpeg">
-      <h3>Amber Fort 🏰</h3>
-    </div>
-
-    <div class="place-card">
-      <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80">
-      <h3>Hawa Mahal 🌸</h3>
-    </div>
-
-    <div class="place-card">
-      <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1200&q=80">
-      <h3>Jal Mahal 🌊</h3>
-    </div>
-
-    <div class="place-card">
-      <img src="https://cdn.shopify.com/s/files/1/0853/7659/8303/files/Khatu-Shyamji-Temple-Pic.webp?v=1753615956">
-      <h3>Khatushyam Mandir 🙏</h3>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- FOOD -->
-
-<section id="food">
-
-  <h2>🍴 Food Wishlist</h2>
-
-  <div class="food-list">
-
-    <div class="food-item">
-      Pyaz Kachori
-    </div>
-
-    <div class="food-item">
-      Dal Baati
-    </div>
-
-    <div class="food-item">
-      Lassiwala
-    </div>
-
-    <div class="food-item">
-      Ghewar
-    </div>
-
-  </div>
-
-</section>
-
-<!-- GALLERY -->
-
-<section id="gallery">
-
-  <h2>📸 Travel Gallery</h2>
-
-  <div class="gallery">
-
-    <img src="https://images.pexels.com/photos/13612812/pexels-photo-13612812.jpeg">
-
-    <img src="https://images.pexels.com/photos/11750442/pexels-photo-11750442.jpeg">
-
-    <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80">
-
-    <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1200&q=80">
-
-    <img src="https://cdn.shopify.com/s/files/1/0853/7659/8303/files/Khatu-Shyamji-Temple-Pic.webp?v=1753615956">
-
-  </div>
-
-</section>
+<footer>✨ Countdown to 01 January 2027 • Keep learning • Keep growing • Keep believing ✨</footer>
 
 <script>
-
-const targetDate =
-new Date("June 19, 2026 06:00:00").getTime();
-
-function updateCountdown(){
-
-  const now = new Date().getTime();
-
-  const distance = targetDate - now;
-
-  const days = Math.floor(
-    distance / (1000 * 60 * 60 * 24)
-  );
-
-  const hours = Math.floor(
-    (distance % (1000 * 60 * 60 * 24))
-    / (1000 * 60 * 60)
-  );
-
-  const minutes = Math.floor(
-    (distance % (1000 * 60 * 60))
-    / (1000 * 60)
-  );
-
-  const seconds = Math.floor(
-    (distance % (1000 * 60))
-    / 1000
-  );
-
-  document.getElementById("days").innerHTML = days;
-  document.getElementById("hours").innerHTML = hours;
-  document.getElementById("minutes").innerHTML = minutes;
-  document.getElementById("seconds").innerHTML = seconds;
-
+const target=new Date("January 1, 2027 00:00:00").getTime();
+const start=new Date("January 1, 2026 00:00:00").getTime();
+const quotes=[
+"Discipline beats motivation. 💪",
+"Small daily improvements create extraordinary results.",
+"Dream big. Start small. Stay consistent.",
+"Your future is built by today's actions.",
+"Success is earned one focused day at a time.",
+"Be stronger than your excuses.",
+"Every sunrise is another opportunity.",
+"Consistency creates confidence.",
+"Progress, not perfection.",
+"2027 belongs to those who never quit. 🚀"
+];
+function changeQuote(){
+document.getElementById("quote").textContent=quotes[Math.floor(Math.random()*quotes.length)];
 }
+changeQuote();
+setInterval(changeQuote,5000);
 
-updateCountdown();
+const timer=setInterval(update,1000);
+update();
 
-setInterval(updateCountdown, 1000);
+function update(){
+const now=Date.now();
+const d=target-now;
+if(d<=0){
+clearInterval(timer);
+document.getElementById("countdown").innerHTML="<h1>🎉 HAPPY NEW YEAR 2027 🎉</h1>";
+document.getElementById("quote").textContent="May 2027 bring health, happiness, success and unforgettable memories!";
+document.getElementById("bar").style.width="100%";
+fireworks();
+return;
+}
+document.getElementById("days").textContent=Math.floor(d/86400000);
+document.getElementById("hours").textContent=Math.floor((d%86400000)/3600000);
+document.getElementById("minutes").textContent=Math.floor((d%3600000)/60000);
+document.getElementById("seconds").textContent=Math.floor((d%60000)/1000);
 
+const pct=Math.max(0,Math.min(100,((now-start)/(target-start))*100));
+document.getElementById("bar").style.width=pct+"%";
+}
+function fireworks(){
+for(let i=0;i<200;i++){
+const s=document.createElement("span");
+s.style.position="fixed";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.width="6px";
+s.style.height="6px";
+s.style.borderRadius="50%";
+s.style.background=`hsl(${Math.random()*360},100%,60%)`;
+s.style.pointerEvents="none";
+s.style.transition="all 2s ease-out";
+document.body.appendChild(s);
+requestAnimationFrame(()=>{
+s.style.transform=`translate(${(Math.random()-.5)*500}px,${(Math.random()-.5)*500}px) scale(0)`;
+s.style.opacity=0;
+});
+setTimeout(()=>s.remove(),2200);
+}
+}
 </script>
-
 </body>
 </html>
